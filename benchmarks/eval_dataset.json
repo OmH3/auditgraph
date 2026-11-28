@@ -1,0 +1,79 @@
+{
+  "corpus": [
+    {
+      "page": 1,
+      "type": "table",
+      "text": "Consolidated Statements of Operations | FY2024 | FY2025\nTotal Revenue | $8.0B | $9.6B\nOperating Income | $1.6B | $2.4B",
+      "caption": "Consolidated Statements of Operations FY2024 FY2025 Revenue"
+    },
+    {
+      "page": 2,
+      "type": "chart",
+      "text": "Figure 2: Quarterly Margin Trends.",
+      "caption": "Chart showing operating margin expansion from 20.0% to 22.0% in Q4 FY2025"
+    },
+    {
+      "page": 3,
+      "type": "table",
+      "text": "Consolidated Balance Sheet | FY2024 | FY2025\nLong-Term Debt | $5.0B | $4.0B\nCash and Equivalents | $2.1B | $2.9B",
+      "caption": "Consolidated Balance Sheet Long-Term Debt FY2025"
+    },
+    {
+      "page": 4,
+      "type": "paragraph",
+      "text": "Risk Factors: Supply chain disruptions and foreign exchange volatility may affect results.",
+      "caption": "Risk Factors and Forward Looking Statements"
+    }
+  ],
+  "retrieval_queries": [
+    {"query": "Total Revenue FY2025", "expected_page": 1},
+    {"query": "chart operating margin expansion Q4", "expected_page": 2},
+    {"query": "Long-Term Debt FY2025", "expected_page": 3}
+  ],
+  "verification_cases": [
+    {
+      "id": "real_rev_supported",
+      "synthetic": false,
+      "statement": "Total revenue grew 20% in FY2025.",
+      "metric": "revenue",
+      "reported_value": "20",
+      "unit": "percent",
+      "prior": "8.0",
+      "current": "9.6",
+      "expected_verdict": "SUPPORTED"
+    },
+    {
+      "id": "synthetic_rev_contradicted",
+      "synthetic": true,
+      "statement": "Total revenue grew 35% in FY2025.",
+      "metric": "revenue",
+      "reported_value": "35",
+      "unit": "percent",
+      "prior": "8.0",
+      "current": "9.6",
+      "expected_verdict": "CONTRADICTED"
+    },
+    {
+      "id": "synthetic_margin_pp_supported",
+      "synthetic": true,
+      "statement": "Operating margin expanded by 2 percentage points.",
+      "metric": "operating_margin",
+      "reported_value": "2",
+      "unit": "percentage_points",
+      "prior": "20.0",
+      "current": "22.0",
+      "expected_verdict": "SUPPORTED"
+    },
+    {
+      "id": "synthetic_margin_pp_contradicted",
+      "synthetic": true,
+      "statement": "Operating margin expanded by 6 percentage points.",
+      "metric": "operating_margin",
+      "reported_value": "6",
+      "unit": "percentage_points",
+      "prior": "20.0",
+      "current": "22.0",
+      "expected_verdict": "CONTRADICTED"
+    }
+  ]
+}

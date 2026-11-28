@@ -15,6 +15,8 @@ dependencies = [
     "qdrant-client>=1.11.0",
     "docling>=2.154.0",
     "pymupdf>=2.2",
+    "langgraph>=1.2.24",
+    "python-multipart>=0.0.34",
 ]
 
 [project.optional-dependencies]

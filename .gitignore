@@ -24,6 +24,7 @@ data/
 storage/
 *.pdf
 *.png
+*.db
 
 # IDE / OS
 .vscode/
